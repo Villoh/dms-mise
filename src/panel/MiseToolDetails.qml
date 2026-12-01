@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // Expanded tool row: description, backend and installed versions, a prune chip for the versions no
@@ -64,7 +65,7 @@ Column {
                 id: pruneRow
                 anchors.centerIn: parent
                 spacing: Theme.spacingXXS
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: pruneConfirm.armed ? "check" : "delete_sweep"
                     size: Theme.fontSizeMedium

@@ -3,6 +3,7 @@ import qs.Common
 import qs.Widgets
 import qs.Services
 import qs.Modals.FileBrowser
+import qs.DCommon.Widgets
 import "../services"
 
 // Updates / Tools UI shared by the bar popout (MiseBar.qml) and the keybind modal (MiseDaemon.qml).
@@ -325,7 +326,7 @@ Item {
     }
 
     // ---- search / filter field ----
-    DankTextField {
+    DTextField {
         id: field
         anchors.top: banner.bottom
         anchors.topMargin: Theme.spacingS
@@ -383,7 +384,7 @@ Item {
         }
     }
 
-    DankButton {
+    DButton {
         id: updAll
         visible: pop.tab === 0
         anchors.bottom: parent.bottom
@@ -396,7 +397,7 @@ Item {
     }
 
     // rewrites pins in your config: arm first, click again to confirm
-    DankButton {
+    DButton {
         id: bumpAll
         readonly property bool armed: bumpConfirm.armed
         visible: pop.tab === 0 && pop.scopedBumps > 0
@@ -417,7 +418,7 @@ Item {
     }
 
     // versions no config uses: arm first, click again to confirm
-    DankButton {
+    DButton {
         id: pruneAll
         readonly property bool armed: pruneAllConfirm.armed
         visible: pop.tab === 1 && MiseService.prunableCount > 0
@@ -534,7 +535,7 @@ Item {
         }
 
         // updates
-        DankListView {
+        DListView {
             anchors.fill: parent
             anchors.margins: Theme.spacingS
             visible: pop.tab === 0 && pop.updList.length > 0
@@ -554,7 +555,7 @@ Item {
         }
 
         // tools: installed (version + remove) and installable (download)
-        DankListView {
+        DListView {
             anchors.fill: parent
             anchors.margins: Theme.spacingS
             visible: pop.tab === 1 && pop.toolList.length > 0
@@ -577,7 +578,7 @@ Item {
         }
 
         // mise settings: switch or value per row
-        DankListView {
+        DListView {
             anchors.fill: parent
             anchors.margins: Theme.spacingS
             visible: pop.tab === 2 && pop.cfgList.length > 0

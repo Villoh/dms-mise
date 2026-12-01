@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // Top row of the panel: Updates / Tools / Settings tabs, the scope picker button (projects on), the fix button when
@@ -27,7 +28,7 @@ Item {
 
     height: controlH
 
-    DankButtonGroup {
+    DButtonGroup {
         id: toolbarTabs
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
@@ -80,7 +81,7 @@ Item {
             id: scopeBtnRow
             anchors.centerIn: parent
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: toolbar.scope === "*" ? "layers" : (toolbar.scope === "" ? "public" : "folder")
                 size: Theme.iconSize - 6
@@ -96,7 +97,7 @@ Item {
                 wrapMode: Text.NoWrap
                 maximumLineCount: 1
             }
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: toolbar.menuOpen ? "arrow_drop_up" : "arrow_drop_down"
                 size: Theme.iconSize - 6
@@ -107,7 +108,7 @@ Item {
 
     // what the warnings of the picked scope ask for: `mise trust` (paranoid) or `mise lock`. Opens the list of
     // projects to fix (MiseFixMenu).
-    DankActionButton {
+    DActionButton {
         id: fixBtn
         readonly property string kind: toolbar.fixKind
         visible: kind !== "" && toolbar.tab !== 2
@@ -123,7 +124,7 @@ Item {
     }
 
     // refresh: hover spins the icon, press shrinks, checking morphs to a circle with a spinner
-    DankActionButton {
+    DActionButton {
         id: refreshBtn
         readonly property bool active: toolbar.checking
         // Not `hovered`: Dux Shell 2 buttons inherit a FINAL `hovered` from Qt's templates.
@@ -156,7 +157,7 @@ Item {
             }
         }
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: "refresh"
             size: refreshBtn.iconSize
@@ -173,7 +174,7 @@ Item {
             }
         }
 
-        DankSpinner {
+        DSpinner {
             anchors.centerIn: parent
             size: Theme.iconSize - 6
             color: Theme.primary

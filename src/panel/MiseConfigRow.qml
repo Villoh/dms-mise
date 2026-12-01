@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // One mise setting: name, description, and a switch (boolean) or a text field (anything else; arrays
@@ -63,7 +64,7 @@ Rectangle {
         anchors.rightMargin: Theme.spacingXS
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacingS
-        DankTextField {
+        DTextField {
             id: field
             visible: !cfg.isBool
             anchors.verticalCenter: parent.verticalCenter
@@ -72,7 +73,7 @@ Rectangle {
             text: cfg.row.value
             onAccepted: cfg.save()
         }
-        DankToggle {
+        DToggle {
             visible: cfg.isBool
             anchors.verticalCenter: parent.verticalCenter
             hideText: true
@@ -80,7 +81,7 @@ Rectangle {
             onToggled: MiseConfig.toggle(cfg.row.key)
         }
         // always laid out, so the control does not jump when a setting becomes (un)set or edited
-        DankActionButton {
+        DActionButton {
             anchors.verticalCenter: parent.verticalCenter
             buttonSize: cfg.iconBtn
             iconSize: cfg.actionIcon

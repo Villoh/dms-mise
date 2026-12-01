@@ -5,6 +5,7 @@ import qs.Services
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import qs.Modals.FileBrowser
+import qs.DCommon.Widgets
 import "services"
 import "settings"
 
@@ -12,7 +13,7 @@ PluginSettings {
     id: root
     pluginId: "mise"
 
-    // Window mode needs DankFloatingWindow (DMS 1.6.0+); MiseWindow.qml does not compile without it
+    // Window mode needs DFloatingWindow (DMS 1.6.0+); MiseWindow.qml does not compile without it
     readonly property bool windowSupported: Qt.createComponent(Qt.resolvedUrl("MiseWindow.qml")).status !== Component.Error
 
     // DMS hands over `pluginService` after the page is built, and then reloads only the direct children
@@ -214,7 +215,7 @@ PluginSettings {
             spacing: Theme.spacingS
             visible: projectsCard.active
 
-            DankTextField {
+            DTextField {
                 id: pathField
                 width: parent.width - browseBtn.width - addBtn.width - parent.spacing * 2
                 leftIconName: "folder"
@@ -223,7 +224,7 @@ PluginSettings {
                 onAccepted: MiseProjects.add(text)
             }
 
-            DankButton {
+            DButton {
                 id: browseBtn
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Browse"
@@ -232,7 +233,7 @@ PluginSettings {
                 onClicked: projectPicker.open()
             }
 
-            DankButton {
+            DButton {
                 id: addBtn
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Add"
@@ -289,7 +290,7 @@ PluginSettings {
                     maximumLineCount: 1
                 }
 
-                DankActionButton {
+                DActionButton {
                     id: rowBtn
                     anchors.right: parent.right
                     anchors.rightMargin: Theme.spacingXS
@@ -332,7 +333,7 @@ PluginSettings {
         }
 
         headerActions: [
-            DankButton {
+            DButton {
                 visible: ignoredCard.entries.length > 0
                 text: "Clear all"
                 iconName: "delete_sweep"
@@ -351,7 +352,7 @@ PluginSettings {
         }
 
         // at most 6 rows tall, scrolls beyond that
-        DankListView {
+        DListView {
             width: parent.width
             height: Math.min(ignoredCard.entries.length, 6) * (Theme.iconSize + Theme.spacingL + Theme.spacingXS)
             visible: ignoredCard.entries.length > 0
@@ -379,7 +380,7 @@ PluginSettings {
                     maximumLineCount: 1
                 }
 
-                DankActionButton {
+                DActionButton {
                     id: undoBtn
                     anchors.right: parent.right
                     anchors.rightMargin: Theme.spacingXS
