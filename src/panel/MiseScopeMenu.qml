@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // Scope picker: Global / All / each followed project, with its pending count and a Stop-following button,
@@ -48,7 +49,7 @@ Rectangle {
         spacing: Theme.spacingXXS
 
         // at most ~6 rows tall, scrolls beyond that
-        DankFlickable {
+        DFlickable {
             id: optFlick
             width: parent.width
             height: Math.min(optCol.implicitHeight, menu.controlH * 6)
@@ -76,7 +77,7 @@ Rectangle {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: menu.picked(modelData.key)
                         }
-                        DankIcon {
+                        DIcon {
                             id: optIcon
                             anchors.left: parent.left
                             anchors.leftMargin: Theme.spacingS
@@ -112,7 +113,7 @@ Rectangle {
                             color: Theme.primary
                         }
                         // stop following: only edits the plugin's list, the config file is never touched
-                        DankActionButton {
+                        DActionButton {
                             id: optRemove
                             visible: parent.isProject
                             anchors.right: parent.right
@@ -151,7 +152,7 @@ Rectangle {
                 onClicked: menu.browse()
             }
             // the row opens the folder browser; this is the way to paste a path or a config file
-            DankActionButton {
+            DActionButton {
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingXXS
                 anchors.verticalCenter: parent.verticalCenter
@@ -165,7 +166,7 @@ Rectangle {
                     addField.forceActiveFocus();
                 }
             }
-            DankIcon {
+            DIcon {
                 id: addIcon
                 anchors.left: parent.left
                 anchors.leftMargin: Theme.spacingS
@@ -188,7 +189,7 @@ Rectangle {
             visible: menu.adding
             width: parent.width
             spacing: Theme.spacingXXS
-            DankTextField {
+            DTextField {
                 id: addField
                 width: parent.width
                 height: menu.controlH

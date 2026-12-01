@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Settings card: DMS's SettingsCard header (icon + title + actions) on a plain surfaceContainer with a thin border like KDE Connect's settings
 StyledRect {
@@ -33,7 +34,7 @@ StyledRect {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingM
 
-                DankIcon {
+                DIcon {
                     id: headerIcon
                     name: root.iconName
                     size: Theme.iconSize

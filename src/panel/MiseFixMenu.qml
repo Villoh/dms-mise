@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // What the fix button runs: the scopes that need `mise trust` (paranoid) and the ones that need `mise lock`, in
@@ -64,7 +65,7 @@ Rectangle {
                 wrapMode: Text.NoWrap
                 maximumLineCount: 1
             }
-            DankActionButton {
+            DActionButton {
                 id: allBtn
                 visible: sec.list.length > 1
                 anchors.right: parent.right
@@ -92,7 +93,7 @@ Rectangle {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: menu.toggle(modelData)
                 }
-                DankIcon {
+                DIcon {
                     id: box
                     anchors.left: parent.left
                     anchors.leftMargin: Theme.spacingS
@@ -148,7 +149,7 @@ Rectangle {
         spacing: Theme.spacingXXS
 
         // scrolls beyond ~8 rows
-        DankFlickable {
+        DFlickable {
             width: parent.width
             height: Math.min(sections.implicitHeight, menu.controlH * 8)
             contentHeight: sections.implicitHeight
@@ -174,7 +175,7 @@ Rectangle {
             }
         }
 
-        DankButton {
+        DButton {
             width: parent.width
             text: menu.picked.length === 0 ? "Check what to fix" : [menu.trusts > 0 ? "Trust " + menu.trusts : "", menu.picked.length - menu.trusts > 0 ? "Lock " + (menu.picked.length - menu.trusts) : ""].filter(x => x).join(" \u00b7 ")
             iconName: menu.trusts > 0 ? "gpp_maybe" : "lock"
