@@ -16,23 +16,28 @@ import "panel"
 PluginComponent {
     id: root
 
-    // MiseWindow.qml only compiles on DMS 1.6.0+, where DankFloatingWindow exists
-    readonly property bool windowSupported: winLoader.status === Loader.Ready
+    // MiseWindow.qml only compiles on DMS 1.6.0+, where DankFloatingWindow exists.
+    // Compile-only check: the window itself is built on the first open (winLoader).
+    readonly property bool windowSupported: Qt.createComponent(Qt.resolvedUrl("MiseWindow.qml")).status !== Component.Error
     readonly property bool windowMode: windowSupported && root.pluginData?.panelMode === "window"
     readonly property string startTab: root.pluginData?.panelTab ?? "auto"
     readonly property real panelW: Math.round(Theme.fontSizeMedium * 38)
     readonly property real panelH: Math.round(Theme.fontSizeMedium * 46)
-    readonly property bool shown: windowMode ? winLoader.item.visible : modal.shouldBeVisible
+    readonly property bool shown: windowMode ? (winLoader.item?.visible ?? false) : modal.shouldBeVisible
 
     // modal only: where the user dragged it (kept until the shell restarts)
     property bool moved: false
     property point pos: Qt.point(0, 0)
+
+    // window mode only: set on the first open, so an unused window costs no memory
+    property bool windowRequested: false
 
     onWindowModeChanged: close()
 
     function open() {
         if (windowMode) {
             MiseService.refresh();
+            windowRequested = true;
             winLoader.item.visible = true;
             return "opened";
         }
@@ -70,6 +75,7 @@ PluginComponent {
     // ---- window mode ----
     Loader {
         id: winLoader
+        active: root.windowMode && root.windowRequested
         source: Qt.resolvedUrl("MiseWindow.qml")
         onLoaded: {
             item.startTab = Qt.binding(() => root.startTab);
