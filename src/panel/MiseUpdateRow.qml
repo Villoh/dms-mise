@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // One pending update / bump, or one ignored entry: name, "current → latest", and the skip / ignore /
@@ -23,7 +24,7 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
     }
-    DankIcon {
+    DIcon {
         id: updIcon
         anchors.left: parent.left
         anchors.leftMargin: Theme.spacingM
@@ -64,7 +65,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: Theme.spacingXS
         anchors.verticalCenter: parent.verticalCenter
-        DankActionButton {
+        DActionButton {
             visible: !!upd.row.ignoredKey
             buttonSize: upd.iconBtn
             iconSize: upd.actionIcon
@@ -73,7 +74,7 @@ Rectangle {
             tooltipText: "Stop ignoring"
             onClicked: MiseService.unignore(upd.row.ignoredKey)
         }
-        DankActionButton {
+        DActionButton {
             visible: !upd.row.ignoredKey
             buttonSize: upd.iconBtn
             iconSize: upd.actionIcon
@@ -82,7 +83,7 @@ Rectangle {
             tooltipText: "Skip " + upd.row.latest + " (shows again with a newer version)"
             onClicked: MiseService.ignore(upd.row.name, upd.row.latest, upd.row.scope)
         }
-        DankActionButton {
+        DActionButton {
             visible: !upd.row.ignoredKey
             buttonSize: upd.iconBtn
             iconSize: upd.actionIcon
@@ -91,7 +92,7 @@ Rectangle {
             tooltipText: "Ignore " + upd.row.name + " (all versions, " + MiseProjects.label(upd.row.scope) + " only)"
             onClicked: MiseService.ignore(upd.row.name, "", upd.row.scope)
         }
-        DankActionButton {
+        DActionButton {
             visible: !upd.row.ignoredKey
             buttonSize: upd.iconBtn
             iconSize: upd.actionIcon

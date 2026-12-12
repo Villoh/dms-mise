@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // What mise is doing right now: the job label and its last output line. Collapses when idle.
@@ -24,7 +25,7 @@ Rectangle {
         Row {
             width: parent.width
             spacing: Theme.spacingS
-            DankIcon {
+            DIcon {
                 id: syncIcon
                 name: "sync"
                 size: Theme.iconSize - 6

@@ -12,11 +12,11 @@ import "panel"
 //   modal (default): DMS overlay, centered, closes on click outside; drag the header to move it.
 //   window:          a real floating window like DMS's System Monitor. The compositor draws the
 //                    border and rounding from your config; it moves and resizes natively.
-//                    Needs DMS 1.6.0+ (DankFloatingWindow); on older versions the overlay is used.
+//                    Needs DFloatingWindow; without it the overlay is used.
 PluginComponent {
     id: root
 
-    // MiseWindow.qml only compiles on DMS 1.6.0+, where DankFloatingWindow exists.
+    // MiseWindow.qml only compiles where DFloatingWindow exists.
     // Compile-only check: the window itself is built on the first open (winLoader).
     readonly property bool windowSupported: Qt.createComponent(Qt.resolvedUrl("MiseWindow.qml")).status !== Component.Error
     readonly property bool windowMode: windowSupported && root.pluginData?.panelMode === "window"
@@ -85,7 +85,7 @@ PluginComponent {
     }
 
     // ---- modal mode ----
-    DankModal {
+    DModal {
         id: modal
         layerNamespace: "dms:plugins:mise"
         modalWidth: root.panelW
