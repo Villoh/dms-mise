@@ -3,9 +3,7 @@ import qs.Common
 import qs.Widgets
 import "panel"
 
-// Window mode of the keybind panel. Lives in its own file because DFloatingWindow
-// may not exist on some DMS builds: there this file fails to compile, and
-// MiseDaemon / MiseSettings read that as "window mode not supported".
+// Window mode of the keybind panel. MiseDaemon loads it on the first open.
 DFloatingWindow {
     id: win
 
