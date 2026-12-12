@@ -13,9 +13,6 @@ PluginSettings {
     id: root
     pluginId: "mise"
 
-    // Window mode needs DFloatingWindow; MiseWindow.qml does not compile without it
-    readonly property bool windowSupported: Qt.createComponent(Qt.resolvedUrl("MiseWindow.qml")).status !== Component.Error
-
     // DMS hands over `pluginService` after the page is built, and then reloads only the direct children
     // of this page: the settings inside a card would keep their default until told to read their value
     function reloadCards() {
@@ -68,15 +65,14 @@ PluginSettings {
         SelectionSetting {
             settingKey: "panelMode"
             label: "Keybind panel"
-            description: "What `dms ipc call mise toggle` opens. Overlay: centered over everything, closes on click outside, drag the header to move it. Window: a real window, so the border and rounding come from your compositor config, and it moves and resizes natively." + (root.windowSupported ? "" : " Window needs DMS 1.6.0 or newer; the overlay is used until you update.")
-            enabled: root.windowSupported
+            description: "What `dms ipc call mise toggle` opens. Overlay: centered over everything, closes on click outside, drag the header to move it. Window: a real window, so the border and rounding come from your compositor config, and it moves and resizes natively."
             options: [
                 {
                     label: "Overlay",
                     value: "modal"
                 },
                 {
-                    label: root.windowSupported ? "Window" : "Window (needs DMS 1.6.0+)",
+                    label: "Window",
                     value: "window"
                 }
             ]
