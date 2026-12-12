@@ -13,7 +13,7 @@ PluginSettings {
     id: root
     pluginId: "mise"
 
-    // Window mode needs DFloatingWindow (DMS 1.6.0+); MiseWindow.qml does not compile without it
+    // Window mode needs DFloatingWindow; MiseWindow.qml does not compile without it
     readonly property bool windowSupported: Qt.createComponent(Qt.resolvedUrl("MiseWindow.qml")).status !== Component.Error
 
     // DMS hands over `pluginService` after the page is built, and then reloads only the direct children
