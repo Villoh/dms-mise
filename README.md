@@ -10,7 +10,7 @@ Composite plugin: a **DuxBar widget**, a **keybind panel** (same UI, no bar need
 
 ## Install
 
-Needs [DMS](https://duxlabs.dev/) 1.5.0 or newer (1.6.0 for the keybind panel's *Window* look) and `mise` on your `PATH`. `curl` is used for live search.
+Needs [DMS](https://duxlabs.dev/) 2.0.0 or newer and `mise` on your `PATH`. `curl` is used for live search.
 
 ```sh
 dms plugins install mise

@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "services"
 import "panel"
 
@@ -31,7 +32,7 @@ PluginComponent {
         implicitWidth: size
         implicitHeight: size
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: "chef_hat"
             size: ic.size
@@ -82,7 +83,7 @@ PluginComponent {
                 visible: root.bumpCount > 0
                 spacing: 1
                 anchors.verticalCenter: parent.verticalCenter
-                DankIcon {
+                DIcon {
                     name: "arrow_upward"
                     size: root.iconSize - 4
                     color: Theme.warning
@@ -119,7 +120,7 @@ PluginComponent {
                 visible: root.bumpCount > 0
                 spacing: 1
                 anchors.horizontalCenter: parent.horizontalCenter
-                DankIcon {
+                DIcon {
                     name: "arrow_upward"
                     size: root.iconSize - 6
                     color: Theme.warning

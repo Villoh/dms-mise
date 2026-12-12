@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // One tool of the Tools tab: installed (version, details, remove), installable (download), or the
@@ -60,7 +61,7 @@ Rectangle {
         width: parent.width
         height: row.rowH
     }
-    DankIcon {
+    DIcon {
         id: rowIcon
         anchors.left: parent.left
         anchors.leftMargin: Theme.spacingM
@@ -100,7 +101,7 @@ Rectangle {
         }
     }
     // expand indicator: the whole header toggles, the chevron only shows the state
-    DankIcon {
+    DIcon {
         id: chevron
         anchors.right: rowBtn.left
         anchors.verticalCenter: head.verticalCenter
@@ -115,7 +116,7 @@ Rectangle {
             }
         }
     }
-    DankActionButton {
+    DActionButton {
         id: rowBtn
         visible: !modelData.template
         anchors.right: parent.right

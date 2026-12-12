@@ -1,8 +1,9 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
-// Check-interval slider. DankSlider only counts integers, so it walks a fixed scale of steps (each one a
+// Check-interval slider. DSlider only counts integers, so it walks a fixed scale of steps (each one a
 // round number of minutes); the step is written out in its tooltip and next to the title. Saves once, on release,
 // as minutes in a string, the same value the dropdown used to store.
 Column {
@@ -80,7 +81,7 @@ Column {
                 color: Theme.primary
             }
 
-            DankActionButton {
+            DActionButton {
                 anchors.verticalCenter: parent.verticalCenter
                 buttonSize: 36
                 iconName: "restart_alt"
@@ -104,7 +105,7 @@ Column {
         wrapMode: Text.WordWrap
     }
 
-    DankSlider {
+    DSlider {
         id: slider
         width: parent.width
         height: 32

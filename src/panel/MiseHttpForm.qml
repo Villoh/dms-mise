@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services"
 
 // Install form for the `http:` backend: paste a mise.toml block or fill name / URL / version list and the
@@ -37,7 +38,7 @@ Column {
             color: Theme.surfaceVariantText
             elide: Text.ElideRight
         }
-        DankTextField {
+        DTextField {
             width: parent.width
             height: ff.fieldHeight
             placeholderText: ff.placeholder
@@ -105,7 +106,7 @@ Column {
         Row {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: form.draft.opt.version_order === "semver" ? "check_box" : "check_box_outline_blank"
                 size: Theme.iconSize - 4
@@ -130,7 +131,7 @@ Column {
         Row {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 anchors.verticalCenter: parent.verticalCenter
                 name: form.draft.advanced ? "expand_less" : "expand_more"
                 size: Theme.iconSize - 4
@@ -214,7 +215,7 @@ Column {
         font.pixelSize: Theme.fontSizeSmall
         color: fresh && !chk.pending && !chk.latest ? Theme.error : Theme.surfaceVariantText
     }
-    DankButton {
+    DButton {
         width: parent.width
         text: "Install latest" + (form.target ? MiseService.inLabel(form.target) : "")
         iconName: "download"

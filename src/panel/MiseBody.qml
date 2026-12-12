@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // header (drag area, maximize, close) + the shared Updates / Tools panel
 FocusScope {
@@ -76,7 +77,7 @@ FocusScope {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingXS
 
-            DankActionButton {
+            DActionButton {
                 visible: body.canMaximize
                 iconName: body.maximized ? "fullscreen_exit" : "fullscreen"
                 iconSize: Theme.iconSize - Theme.spacingXS
@@ -84,7 +85,7 @@ FocusScope {
                 onClicked: body.maximizeRequested()
             }
 
-            DankActionButton {
+            DActionButton {
                 iconName: "close"
                 iconSize: Theme.iconSize - Theme.spacingXS
                 iconColor: Theme.surfaceText

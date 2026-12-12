@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "../services/MiseSearch.js" as Search
 import "../services"
 
@@ -54,7 +55,7 @@ Rectangle {
         anchors.leftMargin: Theme.spacingM
         anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacingXXS
-        DankIcon {
+        DIcon {
             visible: chip.have
             anchors.verticalCenter: parent.verticalCenter
             name: "check"
@@ -80,7 +81,7 @@ Rectangle {
         height: width
         radius: Math.max(0, Math.min(parent.radius, parent.height / 2) - anchors.rightMargin)   // concentric with the chip
         color: chip.armed ? Theme.error : (trashArea.containsMouse ? Theme.withAlpha(Theme.error, 0.2) : "transparent")
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: chip.armed ? "check" : "delete"
             size: Theme.fontSizeMedium
